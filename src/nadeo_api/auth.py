@@ -286,7 +286,7 @@ class WebServicesToken(Token):
 
         req: requests.Response = requests.post(
             f'{URL_CORE}/v2/authentication/token/refresh',
-            headers={'Authorization': self.refresh_token}
+            headers={'Authorization': self.refresh_token.token}
         )
 
         if req.status_code >= 400:
